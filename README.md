@@ -24,3 +24,11 @@ class Company(models.Model):
 ### Support
 This supports Python >= 3.8 and Django >= 4.2.
 If you need to support other versions, please create an issue.
+
+### Tests
+Install the test dependency and run pytest:
+
+```sh
+pip install -e ".[test]"
+pytest
+```

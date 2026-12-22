@@ -12,7 +12,7 @@ description = "Encrypted JSON field supports automatic encryption/ decryption of
 readme = "README.md"
 requires-python = ">=3.8"
 dependencies = [
-    "pycryptodome==3.20.0",
+    "pycryptodome>=3.20.0,<4.0.0",
     "Django>=4.2",
 ]
 classifiers = [
@@ -31,3 +31,9 @@ classifiers = [
 [project.urls]
 "Homepage" = "https://github.com/MurphyAdam/encrypted-json-field"
 "Bug Tracker" = "https://github.com/MurphyAdam/encrypted-json-field/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["encrypted_json_field/tests"]

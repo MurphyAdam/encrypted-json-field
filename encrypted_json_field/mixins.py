@@ -1,5 +1,4 @@
 import base64
-
 from typing import Union
 
 from Crypto import Random
@@ -7,11 +6,17 @@ from Crypto.Cipher import AES
 from django.conf import settings
 
 
+def _get_encryption_key(settings):
+    if hasattr(settings, "ENCRYPTED_JSON_FIELD_SECRET"):
+        return getattr(settings, "ENCRYPTED_JSON_SECRET_KEY", settings.ENCRYPTED_JSON_FIELD_SECRET)
+    return settings.SECRET_KEY
+
+
 class EncryptionMixin:
     """Encryption protocol mixin."""
 
     _BS = 16
-    _KEY = settings.ENCRYPTED_JSON_SECRET_KEY if hasattr(settings, "ENCRYPTED_JSON_FIELD_SECRET") else settings.SECRET_KEY
+    _KEY = _get_encryption_key(settings)
     _KEY_BYTES = bytes(_KEY[:_BS], "utf-8")
 
     def _pad(self, value: str) -> bytes:
